@@ -39,3 +39,10 @@ deletes both.
 - Tier 3 (under investigation) records can't be published.
 - The build fails if a file in `vlogger-inquiries/` contains an email address,
   phone number or long ID number, so the live site keeps its last good version.
+
+Research citations arrive in `research-citations/` when an admin taps **Send to
+Truthdrop** in Creator Scan's Creator files (case `Research library`). Only the
+bibliographic record goes in: title, authors, outlet, date, DOI or link, and an
+optional public note. Paywalled sources are linked, never copied. The same
+personal-data check runs on this folder, except that numbers inside links and
+DOIs (report and archive ids) are allowed.

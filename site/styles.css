@@ -178,3 +178,7 @@ fieldset.filters legend { padding: 0 0.4rem; }
   .help-table td { border: 0; }
 }
 .search-row .help-link { display: inline-flex; align-items: center; text-decoration: none; }
+
+.outside-panel { margin-top: 2rem; }
+.outside-list { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.btn.outside { display: inline-flex; align-items: center; text-decoration: none; text-align: left; overflow-wrap: anywhere; }

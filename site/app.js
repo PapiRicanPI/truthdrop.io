@@ -503,6 +503,7 @@
     if (!data) return;
     const raw = els.q.value;
     syncUrl();
+    document.dispatchEvent(new Event("truthdrop:query"));
     els.results.textContent = "";
     els.facets.textContent = "";
     shown = 0;

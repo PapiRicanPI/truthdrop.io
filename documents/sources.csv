@@ -1,0 +1,5 @@
+file,title,publisher,date,url,access
+sample-audit-report.txt,SAMPLE Annual Audit Report on the Example Relief Program,Office of the Example Auditor,2026-03-15,https://example.org/audit-report.pdf,public
+sample-news-article.md,SAMPLE Officials questioned over relief deliveries,Example Daily News,2026-04-02,https://example.org/news/relief-deliveries,public
+sample-hearing-transcript.pdf,SAMPLE Committee Hearing on Relief Logistics,Example Senate Committee,2026-05-10,https://example.org/hearing.pdf,public
+restricted-tip.txt,Tip from confidential source,,2026-05-11,,restricted

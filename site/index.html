@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Truthdrop Evidence Search</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#results-heading">Skip to results</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Truthdrop <span class="sub">Evidence Search</span></h1>
+      <p class="tagline">Every result cites the exact document and page. Check the source before you publish.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section aria-labelledby="search-heading" class="search-panel">
+      <h2 id="search-heading" class="visually-hidden">Search</h2>
+      <form id="search-form" role="search" autocomplete="off">
+        <label for="q" class="label">Search documents</label>
+        <p id="q-help" class="help">Results update as you type. Put words in "quotes" to match an exact phrase. Press / to jump here.</p>
+        <div class="search-row">
+          <input id="q" name="q" type="search" aria-describedby="q-help" spellcheck="false" enterkeyhint="search">
+          <button type="submit" class="btn primary">Search</button>
+          <button type="button" id="clear" class="btn">Clear</button>
+        </div>
+
+        <div class="filters">
+          <div class="field">
+            <label for="doc-filter" class="label small">Document</label>
+            <select id="doc-filter"><option value="">All documents</option></select>
+          </div>
+          <div class="field">
+            <label for="sort" class="label small">Order</label>
+            <select id="sort">
+              <option value="relevance">Best match first</option>
+              <option value="newest">Newest document first</option>
+              <option value="oldest">Oldest document first</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <div id="recent-wrap" class="chip-group" hidden>
+        <h3 class="chip-title">Your recent searches</h3>
+        <ul id="recent" class="chips"></ul>
+        <button type="button" id="forget-recent" class="btn link">Forget recent searches</button>
+      </div>
+
+      <div id="entities-wrap" class="chip-group" hidden>
+        <h3 class="chip-title">Key people, places and organizations</h3>
+        <p class="help">Tap one to search for it.</p>
+        <ul id="entities" class="chips"></ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="results-heading" class="results-panel">
+      <h2 id="results-heading" tabindex="-1">Results</h2>
+      <p id="status" class="status" role="status" aria-live="polite">Loading the document index…</p>
+      <ol id="results" class="results"></ol>
+      <button type="button" id="more" class="btn" hidden>Show more results</button>
+    </section>
+
+    <section aria-labelledby="library-heading" class="library">
+      <h2 id="library-heading">Documents in this library</h2>
+      <p id="built" class="help"></p>
+      <ul id="library" class="library-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Truthdrop holds public-source documents only. Text comes straight from each document; no AI summaries are used. Spotted an error? Report it so it can be corrected.</p>
+      <p id="copy-status" class="visually-hidden" role="status" aria-live="assertive"></p>
+    </div>
+  </footer>
+</body>
+</html>

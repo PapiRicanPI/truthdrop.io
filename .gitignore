@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Never commit non-public material. Keep it outside this repository.
+restricted/
+confidential/
+private/

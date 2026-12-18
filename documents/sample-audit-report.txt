@@ -1,0 +1,15 @@
+[[page 1]]
+SAMPLE DOCUMENT FOR TESTING ONLY. NOT A REAL RECORD.
+
+Annual Audit Report on the Example Relief Program
+Prepared by the Office of the Example Auditor
+
+The Example Relief Program distributed food packs in Riverside Province during the fiscal year. The audit team reviewed disbursement vouchers, delivery receipts and beneficiary lists.
+[[page 2]]
+Findings
+
+1. Delivery receipts for 1,200 food packs in Riverside Province had no signature from the receiving barangay officer.
+2. The contractor, Northwind Logistics Corporation, was paid before delivery was confirmed.
+3. The Example Relief Program could not produce beneficiary lists for three municipalities.
+
+Recommendation: the Office of the Example Auditor recommends that payments to Northwind Logistics Corporation be suspended until receipts are reconciled.

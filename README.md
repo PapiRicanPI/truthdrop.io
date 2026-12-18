@@ -39,7 +39,7 @@ Then open http://localhost:8000.
 ```
 documents/          source files + sources.csv (public only)
 tools/build_index.py  turns documents into site/data/index.json
-site/               the web page (index.html, app.js, styles.css)
+site/               the web pages: search (index.html) and records requests (foia.html)
 .github/workflows/  rebuilds and publishes the site on every push to main
 ```
 

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Request public records · Truthdrop</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="foia.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Truthdrop <span class="sub">Request public records</span></h1>
+      <p class="tagline">Official freedom-of-information request forms, plus a letter you can copy into them.</p>
+      <nav aria-label="Truthdrop pages" class="site-nav">
+        <ul>
+          <li><a href="index.html">Search evidence</a></li>
+          <li><a href="foia.html" aria-current="page">Request public records</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section aria-labelledby="portals-heading">
+      <h2 id="portals-heading">Official request forms</h2>
+      <p class="help">These open the government's own sites in a new tab. Truthdrop doesn't send or store anything you type there.</p>
+      <ul class="portal-list">
+        <li class="result">
+          <h3>Philippines: eFOI portal</h3>
+          <p>For national government agencies, including DSWD, under Executive Order No. 2, s. 2016. You make a free account, pick the agency and fill in the online form.</p>
+          <div class="actions">
+            <a class="btn primary small" href="https://www.foi.gov.ph/" target="_blank" rel="noopener noreferrer">Open eFOI portal (new tab)</a>
+            <a class="btn small" href="https://www.foi.gov.ph/faqs/" target="_blank" rel="noopener noreferrer">eFOI help (new tab)</a>
+          </div>
+        </li>
+        <li class="result">
+          <h3>United States: National FOIA Portal</h3>
+          <p>For federal agencies under the Freedom of Information Act. Choose the agency, then use its online request form.</p>
+          <div class="actions">
+            <a class="btn primary small" href="https://www.foia.gov/request" target="_blank" rel="noopener noreferrer">Open FOIA.gov request (new tab)</a>
+          </div>
+        </li>
+        <li class="result">
+          <h3>Puerto Rico: Ley 141-2019 (Transparency Law)</h3>
+          <p>There's no single online form. Send your request by email to the agency's Information Officer (Oficial de Información), usually listed on its "Ley de Transparencia" page.</p>
+          <div class="actions">
+            <a class="btn small" href="https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/2-ingles/141-2019.pdf" target="_blank" rel="noopener noreferrer">Read the law, English PDF (new tab)</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="letter-heading">
+      <h2 id="letter-heading">Write the request letter</h2>
+      <p class="help">Fill in what you know. The letter updates as you go, and everything stays in this browser tab. Nothing is saved or sent.</p>
+      <form id="letter-form" class="letter-form" novalidate>
+        <div class="field">
+          <label for="where" class="label small">Where are you filing?</label>
+          <select id="where">
+            <option value="ph">Philippines (eFOI)</option>
+            <option value="us">United States (FOIA)</option>
+            <option value="pr">Puerto Rico (Ley 141-2019, in Spanish)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="agency" class="label small">Agency</label>
+          <input id="agency" type="text" list="agency-list" autocomplete="off">
+          <datalist id="agency-list">
+            <option value="Department of Social Welfare and Development (DSWD)">
+            <option value="National Privacy Commission (NPC)">
+            <option value="National Council on Disability Affairs (NCDA)">
+            <option value="Securities and Exchange Commission (SEC)">
+          </datalist>
+        </div>
+        <div class="field wide">
+          <label for="records" class="label small">What records do you want?</label>
+          <p id="records-help" class="help">Be specific: document type, subject, people or places, reference numbers.</p>
+          <textarea id="records" rows="4" aria-describedby="records-help"></textarea>
+        </div>
+        <div class="field">
+          <label for="from" class="label small">From date</label>
+          <input id="from" type="date">
+        </div>
+        <div class="field">
+          <label for="to" class="label small">To date</label>
+          <input id="to" type="date">
+        </div>
+        <div class="field">
+          <label for="name" class="label small">Your name</label>
+          <input id="name" type="text" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="outlet" class="label small">News outlet</label>
+          <input id="outlet" type="text" autocomplete="organization">
+        </div>
+        <div class="field wide check">
+          <input id="media" type="checkbox" checked>
+          <label for="media">I'm a journalist: ask for electronic copies and a fee waiver</label>
+        </div>
+      </form>
+
+      <label for="letter" class="label">Your letter</label>
+      <textarea id="letter" class="letter" rows="16" readonly></textarea>
+      <div class="actions">
+        <button type="button" id="copy-letter" class="btn primary">Copy letter</button>
+        <a id="open-portal" class="btn" href="https://www.foi.gov.ph/" target="_blank" rel="noopener noreferrer">Open the official form (new tab)</a>
+        <span id="copy-note" class="copied" aria-hidden="true"></span>
+      </div>
+      <p id="copy-status" class="visually-hidden" role="status" aria-live="assertive"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>This page gives general guidance, not legal advice. Deadlines and fees depend on the agency and the law.</p>
+    </div>
+  </footer>
+</body>
+</html>

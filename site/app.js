@@ -194,7 +194,7 @@
   // The sentence holding the first match, cut at sentence ends, blank lines and list items.
   function quoteFor(text, ranges) {
     const at = ranges.length ? ranges[0][0] : 0;
-    const boundary = /[.!?]["”)]?(?=\s)|\n\s*\n|\n(?=\s*(?:\d+[.)]|[-•*])\s)/g;
+    const boundary = /[.!?]["”)]?(?=\s)|\n\s*\n|\n(?=\s*(?:\d+[.)]|[-•*])\s)|\n(?=[A-Z][\w ]{0,30}:\s)/g;
     let s = 0, e = text.length, m;
     while ((m = boundary.exec(text))) {
       const end = m.index + m[0].length;

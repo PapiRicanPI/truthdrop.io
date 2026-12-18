@@ -33,9 +33,12 @@ ENTITY_STOP = {
     "For", "And", "But", "Or", "It", "Its", "As", "By", "To", "From", "With",
     "Page", "Sample", "Section", "Table", "Figure", "Annex", "Note", "Mr", "Ms",
     "Mrs", "Dr", "If", "When", "We", "He", "She", "They", "Our", "His", "Her",
+    "No", "Status", "Sources", "Source", "Logged", "Action", "Subjects", "Creator",
+    "Channel", "Agency", "Location", "Date", "Violations", "Findings", "Summary",
 }
-ENTITY_RE = re.compile(r"\b([A-Z][a-zA-Z&\-']+(?:(?:[ \t]+(?:of|de|del|ng|and|the|for))*[ \t]+[A-Z][a-zA-Z&\-']+){1,4})\b")
-ACRONYM_RE = re.compile(r"\b([A-Z]{3,8})\b")
+ENTITY_RE = re.compile(r"\b([A-Z][a-zA-Z&\-']+(?:(?:[ \t]+(?:of|de|del|ng|and|the|for|with))*[ \t]+[A-Z][a-zA-Z&\-']+){1,4})\b")
+# Acronyms like DSWD, but not words inside an ALL-CAPS phrase.
+ACRONYM_RE = re.compile(r"(?<![A-Z] )(?<![A-Z]-)\b([A-Z]{3,8})\b(?! [A-Z]{2,})(?! - [A-Z])")
 
 
 def sha256(path: Path) -> str:
@@ -87,7 +90,9 @@ def extract_entities(texts: list[str]) -> list[dict]:
             words = m.group(1).split()
             while words and words[0] in ENTITY_STOP:
                 words = words[1:]
-            if len(words) < 2:
+            while words and words[-1] in ENTITY_STOP:
+                words = words[:-1]
+            if len(words) < 2 or all(w.isupper() for w in words):
                 continue
             found.add(" ".join(words))
         for m in ACRONYM_RE.finditer(flat):
@@ -97,7 +102,7 @@ def extract_entities(texts: list[str]) -> list[dict]:
             doc_hits.setdefault(name, set()).add(i)
     ranked = [
         {"name": n, "mentions": c, "documents": len(doc_hits[n])}
-        for n, c in counts.items() if c >= 2
+        for n, c in counts.items() if c >= (2 if len(texts) >= 5 else 1)
     ]
     ranked.sort(key=lambda e: (-e["documents"], -e["mentions"], e["name"]))
     # Drop a name that only ever appears inside a longer kept name.

@@ -4,7 +4,8 @@
 Usage:
     python3 tools/build_index.py [documents_dir] [output_json]
 
-Reads documents/sources.csv (columns: file,title,publisher,date,url,access).
+Reads documents/sources.csv (columns: file,title,publisher,date,url,access,
+and optionally case,type,research_url).
 Only rows with access=public are indexed. Every other row is skipped and
 reported, so restricted or confidential material never reaches the site.
 
@@ -167,6 +168,9 @@ def main() -> int:
             "publisher": row.get("publisher", ""),
             "date": row.get("date", ""),
             "url": row.get("url", ""),
+            "case": row.get("case", ""),
+            "type": row.get("type", ""),
+            "research": row.get("research_url", ""),
             "sha256": sha256(path),
             "pages": len(pages),
         })

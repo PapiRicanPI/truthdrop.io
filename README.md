@@ -16,10 +16,14 @@ fingerprint so anyone can verify they hold the same file.
 
 ## Search tips
 
-- `northwind payment` finds pages with all the words (word beginnings match too).
-- `"food packs"` matches the exact phrase.
-- Filter by document or sort by date from the menus.
-- Links keep the search: `?q=northwind` can be shared.
+- `dswd license` finds pages with all the words.
+- `"care facility"` matches the exact phrase.
+- `shelter OR facility` matches either; `-youtube` or `NOT youtube` leaves pages out.
+- `licens*` matches license, licensed, licensing.
+- Filters: case, agency/publisher, document type, document, date range; sort by relevance, date or page order.
+- "Narrow to one document" buttons show where the matches are.
+- Copy all citations, download them as a spreadsheet (CSV), or copy a link to the search or to one result.
+- A case can carry a "Deeper research" link (e.g. a shared NotebookLM notebook) via `research_url` in `sources.csv`. It is an outside AI tool, labelled as such.
 
 ## Adding documents
 

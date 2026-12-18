@@ -146,3 +146,14 @@ mark { background: var(--mark); color: inherit; padding: 0 0.1em; border-radius:
 .check input { width: 1.75rem; height: 1.75rem; accent-color: var(--accent); }
 .check label { font-weight: 600; }
 textarea.letter { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; background: var(--panel); }
+
+fieldset.filters { border: 2px solid var(--border); border-radius: var(--radius); padding: 0.75rem 1rem 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.9rem; }
+fieldset.filters legend { padding: 0 0.4rem; }
+.filters .field select, .filters .field input[type="date"] { width: 100%; min-width: 0; }
+.filters input[type="date"] { font: inherit; color: var(--fg); background: var(--bg); border: 2px solid var(--border); border-radius: var(--radius); min-height: 3rem; padding: 0.5rem 0.85rem; }
+.filters .end { display: flex; align-items: flex-end; }
+.tips { margin-top: 0.9rem; }
+.tips summary { cursor: pointer; font-weight: 600; min-height: 2.75rem; display: flex; align-items: center; color: var(--accent); }
+.tips code { background: var(--panel); padding: 0.1em 0.35em; border-radius: 4px; }
+.result-tools { margin: 0.25rem 0 1rem; }
+.btn.research { border-style: dashed; }

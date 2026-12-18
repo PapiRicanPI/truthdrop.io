@@ -11,6 +11,9 @@
    | date      | YYYY-MM-DD                                              |
    | url       | where the public original lives (used in citations)     |
    | access    | `public` (only public files are searchable)             |
+   | case      | optional case ID, e.g. `CASE-0001-BENCHTV`              |
+   | type      | optional: Case file, Government release, Regulation, Court record, News |
+   | research_url | optional NotebookLM (or other) link for deeper research |
 
 3. Push to `main`. The site rebuilds itself in about a minute.
 

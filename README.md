@@ -5,7 +5,7 @@ documents and get an exact citation for every result: document title, publisher,
 date, page, the quoted sentence, a link to the original, and the file's SHA-256
 fingerprint so anyone can verify they hold the same file.
 
-- No server, database or paid service. Hosted free on GitHub Pages.
+- No server, database or paid service. Hosted free on Cloudflare Pages, members-only behind Cloudflare Access (see [docs/MEMBERS-ONLY-SETUP.md](docs/MEMBERS-ONLY-SETUP.md)).
 - No AI summaries (not yet approved). Results are the documents' own text.
 - No tracking or analytics. Recent searches are kept only on the reader's device,
   with a button to forget them.
@@ -44,7 +44,7 @@ Then open http://localhost:8000.
 documents/          source files + sources.csv (public only)
 tools/build_index.py  turns documents into site/data/index.json
 site/               the web pages: search (index.html), records requests (foia.html), how to search (help.html)
-.github/workflows/  rebuilds and publishes the site on every push to main
+.github/workflows/  checks the index builds on every push (Cloudflare Pages publishes it)
 ```
 
 ## What's next (not in this launch)

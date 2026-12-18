@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>How to search · Truthdrop</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Truthdrop <span class="sub">How to search</span></h1>
+      <p class="tagline">Find the exact page, quote and source you need, with as little typing as possible.</p>
+      <nav aria-label="Truthdrop pages" class="site-nav">
+        <ul>
+          <li><a href="index.html">Search evidence</a></li>
+          <li><a href="foia.html">Request public records</a></li>
+          <li><a href="help.html" aria-current="page">How to search</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap help">
+    <nav aria-labelledby="toc-heading" class="toc">
+      <h2 id="toc-heading">On this page</h2>
+      <ul>
+        <li><a href="#quick">Quick start</a></li>
+        <li><a href="#syntax">Search words, phrases, OR, leave out, wildcards</a></li>
+        <li><a href="#filters">Filters and order</a></li>
+        <li><a href="#results">Reading a result</a></li>
+        <li><a href="#citations">Copying and exporting citations</a></li>
+        <li><a href="#sharing">Sharing a search or a result</a></li>
+        <li><a href="#research">Deeper research in NotebookLM</a></li>
+        <li><a href="#records">Requesting public records</a></li>
+        <li><a href="#access">Less typing, keyboard and voice</a></li>
+        <li><a href="#trust">What Truthdrop is, and isn't</a></li>
+      </ul>
+    </nav>
+
+    <section aria-labelledby="quick">
+      <h2 id="quick">Quick start</h2>
+      <ol>
+        <li>Type a name, place or word in the search box. Results appear as you type.</li>
+        <li>Or tap a name under <strong>Key people, places and organizations</strong>. No typing at all.</li>
+        <li>Each result shows the document, the page and the matching words highlighted.</li>
+        <li>Tap <strong>Copy citation</strong> to get the quote, page, source link and file fingerprint ready to paste.</li>
+      </ol>
+      <p>Tap any example below to run it.</p>
+    </section>
+
+    <section aria-labelledby="syntax">
+      <h2 id="syntax">Search words, phrases, OR, leave out, wildcards</h2>
+      <p>Capital letters and accents don't matter: <code>dswd</code> finds DSWD, and <code>pena</code> finds Peña.</p>
+      <table class="help-table">
+        <caption class="visually-hidden">Search syntax with examples</caption>
+        <thead>
+          <tr><th scope="col">To find</th><th scope="col">Type</th><th scope="col">Try it</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pages with <strong>all</strong> of the words, anywhere on the page</td>
+            <td><code>DSWD license</code></td>
+            <td><a class="btn small" href="index.html?q=DSWD+license">Run example</a></td>
+          </tr>
+          <tr>
+            <td>An <strong>exact phrase</strong>, words in that order</td>
+            <td><code>"Data Privacy Act"</code></td>
+            <td><a class="btn small" href="index.html?q=%22Data+Privacy+Act%22">Run example</a></td>
+          </tr>
+          <tr>
+            <td><strong>Either</strong> word (OR in capitals, or a bar <code>|</code>)</td>
+            <td><code>minors OR disabilities</code></td>
+            <td><a class="btn small" href="index.html?q=minors+OR+disabilities">Run example</a></td>
+          </tr>
+          <tr>
+            <td><strong>Leave out</strong> pages with a word (a minus right before it, or NOT in capitals)</td>
+            <td><code>DSWD -youtube</code></td>
+            <td><a class="btn small" href="index.html?q=DSWD+-youtube">Run example</a></td>
+          </tr>
+          <tr>
+            <td>Every word that <strong>starts with</strong> something (wildcard <code>*</code> at the end)</td>
+            <td><code>licens*</code> finds license, licensed, licensing</td>
+            <td><a class="btn small" href="index.html?q=licens*">Run example</a></td>
+          </tr>
+          <tr>
+            <td>Mix them</td>
+            <td><code>"Standards Bureau" licens* -youtube</code></td>
+            <td><a class="btn small" href="index.html?q=%22Standards+Bureau%22+licens*+-youtube">Run example</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Good to know</h3>
+      <ul>
+        <li>Small words like <em>the</em>, <em>of</em>, <em>and</em>, <em>ng</em> and <em>sa</em> are skipped unless they're inside quotes.</li>
+        <li>While you type, the last word also matches longer words, so <code>peril</code> already finds Perillo.</li>
+        <li>If no page has every word, Truthdrop shows pages with <em>any</em> of the words and tells you so.</li>
+        <li>Brackets aren't supported. Use OR and minus instead.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="filters">
+      <h2 id="filters">Filters and order</h2>
+      <p>Filters sit under the search box. They work together with your words, and the results line says which filters are on.</p>
+      <dl class="help-list">
+        <dt>Case</dt><dd>Only documents from one investigation, such as CASE-0001-BENCHTV.</dd>
+        <dt>Agency or publisher</dt><dd>Who issued the document: a government office, a court, a news outlet, or The Vault Investigates.</dd>
+        <dt>Document type</dt><dd>Case file, government release, regulation, court record, news and so on.</dd>
+        <dt>Document</dt><dd>Search inside one document only.</dd>
+        <dt>Dated from / Dated to</dt><dd>Only documents dated in that range. Use one or both.</dd>
+        <dt>Order</dt><dd>Best match first, newest first, oldest first, or document and page order (good for reading a file start to finish).</dd>
+        <dt>Reset filters</dt><dd>Turns every filter off in one tap.</dd>
+      </dl>
+      <p>When matches are spread across several documents, <strong>Narrow to one document</strong> buttons appear above the results with the number of matching pages in each.</p>
+    </section>
+
+    <section aria-labelledby="results">
+      <h2 id="results">Reading a result</h2>
+      <ul>
+        <li><strong>Heading:</strong> document title and page number.</li>
+        <li><strong>Details line:</strong> publisher, date, type, case, page of total pages, and how many matches are on the page.</li>
+        <li><strong>Snippet:</strong> the text around the first match, with matches highlighted.</li>
+        <li><strong>Show full page text:</strong> opens the whole page, all matches highlighted.</li>
+        <li><strong>Open original source:</strong> opens the official source in a new tab. PDFs open on the right page.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="citations">
+      <h2 id="citations">Copying and exporting citations</h2>
+      <p>Every citation has the quoted sentence, title, publisher, date, page, source link and the file's SHA-256 fingerprint. The fingerprint lets anyone confirm they hold exactly the same file.</p>
+      <ul>
+        <li><strong>Copy citation:</strong> one result.</li>
+        <li><strong>Copy all citations:</strong> every result of the search, ready to paste into notes or a draft.</li>
+        <li><strong>Download citations (spreadsheet):</strong> a CSV file that opens in Excel, Numbers or Google Sheets, one row per result.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sharing">
+      <h2 id="sharing">Sharing a search or a result</h2>
+      <ul>
+        <li><strong>Copy link to this search:</strong> a link that opens the same words with the same filters.</li>
+        <li><strong>Copy link to this result:</strong> a link that opens the search and jumps straight to that page's result.</li>
+        <li>The address bar always holds the current search too, so a browser bookmark works.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="research">
+      <h2 id="research">Deeper research in NotebookLM</h2>
+      <p>Some cases have a <strong>Deeper research in NotebookLM</strong> button. It opens The Vault Investigates' research notebook for that case in Google NotebookLM, in a new tab.</p>
+      <p class="note">NotebookLM is an outside AI tool. Treat its answers as leads, and always confirm them against the documents and citations here before you publish.</p>
+    </section>
+
+    <section aria-labelledby="records">
+      <h2 id="records">Requesting public records</h2>
+      <p>If a record isn't in Truthdrop yet, the <a href="foia.html">Request public records</a> page links to the official request forms: eFOI for the Philippines, FOIA.gov for the US, and Puerto Rico's Ley 141-2019. It also builds a request letter you can copy in one tap. Nothing you type there is saved or sent.</p>
+    </section>
+
+    <section aria-labelledby="access">
+      <h2 id="access">Less typing, keyboard and voice</h2>
+      <ul>
+        <li>Tap names, recent searches and examples instead of typing.</li>
+        <li><strong>Your recent searches</strong> are kept only on your own device. <strong>Forget recent searches</strong> clears them.</li>
+        <li>Press <kbd>/</kbd> anywhere to jump to the search box. <kbd>Tab</kbd> moves through results and buttons.</li>
+        <li>Every button has a visible name, so voice control works ("Click Copy citation").</li>
+        <li>Nothing times out, and nothing needs dragging.</li>
+        <li>Light, dark and high-contrast modes follow your device settings. Zoom up to 400% without losing anything.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="trust">
+      <h2 id="trust">What Truthdrop is, and isn't</h2>
+      <ul>
+        <li>It holds <strong>public-source documents only</strong>. Restricted or confidential material is never indexed.</li>
+        <li>Results are the documents' own words. Truthdrop doesn't write summaries.</li>
+        <li>A news article corroborates. An official order, filing or court record establishes. Check the document type.</li>
+        <li>No tracking, no analytics, no accounts.</li>
+      </ul>
+      <p><a class="btn primary" href="index.html">Start searching</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Spotted an error in a document or citation? Report it so it can be corrected.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -6,7 +6,7 @@ Each member types their email, gets a 6-digit code, and is in. No passwords.
 
 Cost: $0. Cloudflare Zero Trust Free covers up to 50 users. Cloudflare Pages
 Free covers this site. You don't need to own or move a domain. The address
-will look like `https://truthdrop.pages.dev`.
+will look like `https://truthdrop-io.pages.dev`.
 
 It takes about 15 minutes. Do the parts in order. The public site stays up
 until Part 4, so nobody loses access while you set this up.
@@ -19,13 +19,15 @@ Open the pull request Claude made for this (linked in the project thread) and cl
 
 ## Part 1. Put the site on Cloudflare Pages (about 5 minutes)
 
+**Done on 2026-12-18.** The project is `truthdrop-io`. Check one thing: in the project, click **Settings** > **Build** and make sure **Build command** is `python3 tools/build_index.py` and **Build output directory** is `site`. If not, click the pencil, fix them, and save. These were the steps:
+
 1. Go to https://dash.cloudflare.com/sign-up and make a free account (skip this if you have one).
 2. In the left menu, click **Compute (Workers)** > **Workers & Pages**. (Older layouts call it just **Workers & Pages**.)
 3. Click **Create**, then the **Pages** tab, then **Import an existing Git repository** (may read **Connect to Git**).
 4. Click **GitHub**, sign in, and allow Cloudflare to see **only** the `truthdrop.io` repository.
 5. Pick `truthdrop.io` and click **Begin setup**.
 6. Fill in:
-   - **Project name:** `truthdrop` (this becomes `truthdrop.pages.dev`; if it's taken, pick another and note it)
+   - **Project name:** `truthdrop-io` (this becomes `truthdrop-io.pages.dev`)
    - **Production branch:** `main`
    - **Framework preset:** `None`
    - **Build command:** `python3 tools/build_index.py`
@@ -36,12 +38,12 @@ Don't share the address yet. It is still open to anyone who finds it until Part 
 
 ## Part 2. Turn on the members-only login (about 7 minutes)
 
-1. Still in the `truthdrop` project, click **Settings**. Under **General**, find **Access policy** and click **Enable access policy**.
+1. Still in the `truthdrop-io` project, click **Settings**. Under **General**, find **Access policy** and click **Enable access policy**.
    This first protects preview copies only. The next steps extend it to the main address.
 2. Click **Manage** next to it. This opens **Zero Trust**.
    - If Zero Trust asks you to set up first: choose any team name (for example `truthdrop`), pick the **Free** plan, and finish. Cloudflare may ask for a card for the $0 plan. You aren't charged unless you upgrade.
 3. You're now on the Access application for your project. Click **Configure** (or **Edit**).
-4. Under **Public hostname** (may read **Application domain**), the subdomain box shows `*`. **Delete the `*`** so the domain is just `truthdrop.pages.dev`.
+4. Under **Public hostname** (may read **Application domain**), the subdomain box shows `*`. **Delete the `*`** so the domain is just `truthdrop-io.pages.dev`.
 5. Rename the application to `Truthdrop members` and click **Save**.
 6. Open the **Policies** tab of that application. Edit the policy (or **Add a policy**):
    - **Policy name:** `Vetted members`
@@ -49,12 +51,12 @@ Don't share the address yet. It is still open to anyone who finds it until Part 
    - **Include** > **Selector:** `Emails` > **Value:** type each vetted member's email, pressing Enter after each one. Add your own email too.
    - Click **Save**.
 7. Go back to the Pages project > **Settings** > **General** and click **Enable access policy** again. This re-protects the preview copies.
-   You should now see two Access applications: one for `truthdrop.pages.dev` and one for `*.truthdrop.pages.dev`. Give the second one the same `Vetted members` policy.
+   You should now see two Access applications: one for `truthdrop-io.pages.dev` and one for `*.truthdrop-io.pages.dev`. Give the second one the same `Vetted members` policy.
 8. Login method: in **Zero Trust** > **Settings** > **Authentication**, make sure **One-time PIN** is listed under login methods. It's on by default.
 
 ## Part 3. Test it (2 minutes)
 
-1. Open a private or incognito window and go to `https://truthdrop.pages.dev`.
+1. Open a private or incognito window and go to `https://truthdrop-io.pages.dev`.
 2. You should see a Cloudflare sign-in page, not the search.
 3. Type an email that is **not** on the list. You should not get in.
 4. Type your own email, enter the code from your inbox, and the search should open.

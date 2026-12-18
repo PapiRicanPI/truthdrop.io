@@ -157,3 +157,24 @@ fieldset.filters legend { padding: 0 0.4rem; }
 .tips code { background: var(--panel); padding: 0.1em 0.35em; border-radius: 4px; }
 .result-tools { margin: 0.25rem 0 1rem; }
 .btn.research { border-style: dashed; }
+
+.help section { margin-bottom: 1rem; }
+.toc { background: var(--panel); border-radius: var(--radius); padding: 0.25rem 1.25rem 0.75rem; margin-top: 1.5rem; }
+.toc ul { columns: 2 16rem; padding-left: 1.2rem; }
+.toc li { margin-bottom: 0.5rem; break-inside: avoid; }
+.toc a { display: inline-block; min-height: 1.75rem; }
+.help-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+.help-table th, .help-table td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: middle; }
+.help-table th { background: var(--panel); }
+.help-table .btn { text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+.help code, .help kbd { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--panel); padding: 0.1em 0.4em; border-radius: 4px; border: 1px solid var(--border); }
+.help-list dt { font-weight: 700; margin-top: 0.75rem; }
+.help-list dd { margin: 0.15rem 0 0 0; }
+.note { border-left: 4px solid var(--focus); background: var(--panel); padding: 0.6rem 0.9rem; border-radius: 4px; }
+@media (max-width: 40rem) {
+  .help-table thead { display: none; }
+  .help-table, .help-table tbody, .help-table tr, .help-table td { display: block; width: 100%; }
+  .help-table tr { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 0.75rem; }
+  .help-table td { border: 0; }
+}
+.search-row .help-link { display: inline-flex; align-items: center; text-decoration: none; }

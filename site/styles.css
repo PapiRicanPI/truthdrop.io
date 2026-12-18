@@ -182,3 +182,23 @@ fieldset.filters legend { padding: 0 0.4rem; }
 .outside-panel { margin-top: 2rem; }
 .outside-list { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .btn.outside { display: inline-flex; align-items: center; text-decoration: none; text-align: left; overflow-wrap: anywhere; }
+
+.tiles { list-style: none; padding: 0; margin: 0.75rem 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+.tile { position: relative; border: 2px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; background: var(--bg); min-height: 8rem; }
+.tile:hover, .tile:focus-within { border-color: var(--accent); background: var(--panel); }
+.tile h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+.tile h3 a { text-decoration: none; }
+.tile h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.tile h3 a:focus-visible { outline: none; }
+.tile h3 a:focus-visible::after { outline: 4px solid var(--focus); outline-offset: 3px; }
+.tile p { margin: 0; color: var(--muted); }
+.flow { list-style: none; padding: 0; margin: 0.75rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2.5rem; }
+.flow-step { position: relative; border: 2px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.1rem; background: var(--panel); }
+.flow-step h3 { margin: 0 0 0.4rem; }
+.flow-step ul { margin: 0; padding-left: 1.2rem; }
+.flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -2rem; top: 50%; transform: translateY(-50%); font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+@media (max-width: 52rem) {
+  .flow { grid-template-columns: 1fr; gap: 2.5rem; }
+  .flow-step:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -2.4rem; transform: translateX(-50%); }
+}
+.site-footer a { color: var(--accent); }

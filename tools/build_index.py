@@ -46,7 +46,11 @@ ACRONYM_RE = re.compile(r"(?<![A-Z] )(?<![A-Z]-)\b([A-Z]{3,8})\b(?! [A-Z]{2,})(?
 # Records published from the Vault admin (vlogger inquiries) must never carry
 # contact details. The admin screens them before publishing; this is the
 # second check, so a hand edit can't slip one into search either.
-PII_GUARDED_DIRS = ("vlogger-inquiries/",)
+PII_GUARDED_DIRS = ("vlogger-inquiries/", "research-citations/")
+# Research citations carry report and archive ids in their links (often 10+
+# digits), so links and DOIs are left out of the check for that folder only.
+LINKS_IGNORED_DIRS = ("research-citations/",)
+LINK_RE = re.compile(r"https?://\S+|\b10\.\d{4,9}/\S+")
 PII_PATTERNS = [
     ("email address", re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.I)),
     ("phone number", re.compile(r"(?:\+?63[\s.-]?|\b0)9\d{2}[\s.-]?\d{3}[\s.-]?\d{4}\b")),
@@ -186,7 +190,10 @@ def main() -> int:
 
         pages = [clean(p) for p in pages]
         if name.startswith(PII_GUARDED_DIRS):
-            hits = personal_data("\n".join(pages))
+            text = "\n".join(pages)
+            if name.startswith(LINKS_IGNORED_DIRS):
+                text = LINK_RE.sub(" ", text)
+            hits = personal_data(text)
             if hits:
                 problems.append(f"{name}: personal data must not be published ({', '.join(hits)})")
                 continue

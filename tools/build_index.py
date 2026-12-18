@@ -43,6 +43,29 @@ ENTITY_RE = re.compile(r"\b([A-Z][a-zA-Z&\-']+(?:(?:[ \t]+(?:of|de|del|ng|and|th
 ACRONYM_RE = re.compile(r"(?<![A-Z] )(?<![A-Z]-)\b([A-Z]{3,8})\b(?! [A-Z]{2,})(?! - [A-Z])")
 
 
+# Records published from the Vault admin (vlogger inquiries) must never carry
+# contact details. The admin screens them before publishing; this is the
+# second check, so a hand edit can't slip one into search either.
+PII_GUARDED_DIRS = ("vlogger-inquiries/",)
+PII_PATTERNS = [
+    ("email address", re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.I)),
+    ("phone number", re.compile(r"(?:\+?63[\s.-]?|\b0)9\d{2}[\s.-]?\d{3}[\s.-]?\d{4}\b")),
+    ("phone number", re.compile(r"\(0\d{1,2}\)\s?\d{3,4}[\s-]?\d{4}\b")),
+    ("phone number", re.compile(r"\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){2,4}\b")),
+    ("ID or account number", re.compile(r"\b\d{10,}\b")),
+]
+
+
+def personal_data(text: str) -> list[str]:
+    found = []
+    for kind, rx in PII_PATTERNS:
+        for m in rx.finditer(text):
+            label = f"{kind} {m.group(0).strip()!r}"
+            if label not in found:
+                found.append(label)
+    return found
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -162,6 +185,11 @@ def main() -> int:
             continue
 
         pages = [clean(p) for p in pages]
+        if name.startswith(PII_GUARDED_DIRS):
+            hits = personal_data("\n".join(pages))
+            if hits:
+                problems.append(f"{name}: personal data must not be published ({', '.join(hits)})")
+                continue
         if not any(pages):
             problems.append(f"{name}: no text layer, run Tesseract OCR first")
             continue

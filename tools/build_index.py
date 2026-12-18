@@ -9,7 +9,7 @@ and optionally case,type,research_url).
 Only rows with access=public are indexed. Every other row is skipped and
 reported, so restricted or confidential material never reaches the site.
 
-Supports .pdf (needs `pdftotext` from poppler, free), .txt and .md.
+Supports .pdf (uses `pdftotext` from poppler if installed, else pypdf), .txt and .md.
 Text files use a line containing only "[[page N]]" or a form feed to mark pages.
 Scanned PDFs with no text layer are reported; OCR them first with Tesseract.
 The build fails if a file that is not public sits in the documents folder,
@@ -19,6 +19,7 @@ import csv
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 from collections import Counter
@@ -59,6 +60,11 @@ def clean(text: str) -> str:
 
 
 def pdf_pages(path: Path) -> list[str]:
+    if shutil.which("pdftotext") is None:
+        # Cloudflare Pages' build image has no poppler; use pypdf instead
+        # (installed from requirements.txt).
+        from pypdf import PdfReader
+        return [page.extract_text() or "" for page in PdfReader(str(path)).pages]
     out = subprocess.run(
         ["pdftotext", "-enc", "UTF-8", str(path), "-"],
         check=True, capture_output=True,
